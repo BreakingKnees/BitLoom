@@ -1,0 +1,13 @@
+name: sw
+on: [push, workflow_dispatch]
+jobs:
+  sw:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install pytest
+      - name: Assembler and golden model tests
+        run: cd sw && python -m pytest -q tests
